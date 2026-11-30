@@ -4,6 +4,10 @@
 
 > **Demo data only.** The numbers are built into the code. Nothing is connected to a bank, store or calendar, and changes are not saved.
 
+<p align="center"><img src="docs/dashboard.png" width="760" alt="BizSense dashboard with sample revenue, profit, customers and expenses"></p>
+
+<p align="center"><sub>Captured with the clock set to March 20, 2025, when the sample sales happen.</sub></p>
+
 ```bash
 git clone https://github.com/brendan-in-tech/biz_sense.git
 cd biz_sense
@@ -25,6 +29,11 @@ Open <http://localhost:5173>. The clone is large because `node_modules` is commi
 | Competitors | `/competitors` |
 | Calendar | `/calendar` |
 | Settings | `/settings` |
+
+## Known problems
+
+- **Zeros and `NaN`.** The dashboard compares sales with today's month, but the sample sales are from March 2025. Change their dates in `businessService.ts` to see numbers.
+- **Open the dashboard first.** Only the dashboard loads the sample data, so other pages opened directly show zeros.
 
 ## Use your own data
 

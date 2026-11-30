@@ -1,117 +1,56 @@
-# BizSense - Business Analytics Platform
+# BizSense
 
-A modern business analytics and task management platform built with React, TypeScript, and Tailwind CSS. It helps businesses track key metrics, analyze performance, and make data-driven decisions.
+**A business dashboard demo: money, customers, marketing and calendar for one small salon.**
 
-## Features
+> **Demo data only.** The numbers are built into the code. Nothing is connected to a bank, store or calendar, and changes are not saved.
 
-- 📊 Real-time business metrics and KPI tracking
-- 💰 Financial analytics with break-even analysis
-- 📈 Marketing performance monitoring
-- 👥 Customer relationship management
-- 🏢 Competitor analysis and benchmarking
-- 💳 Transaction tracking and management
-- 📅 Business calendar and scheduling
-- 🎨 Modern, responsive UI with dark mode support
-- 📱 Mobile-friendly dashboard layout
-- ⚡️ Vite for fast development and builds
-- 📝 TypeScript for type safety
-- 🎯 Data visualization with Recharts
-- 🔧 ESLint and TypeScript ESLint for code quality
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js (v16 or higher)
-- npm (v7 or higher)
-
-### Installation
-
-1. Clone the repository:
 ```bash
-git clone https://github.com/your-username/biz-sense.git
-cd biz-sense
-```
-
-2. Install dependencies:
-```bash
-npm install
-```
-
-3. Start the development server:
-```bash
+git clone https://github.com/brendan-in-tech/biz_sense.git
+cd biz_sense
+npm ci
 npm run dev
 ```
 
-4. Open [http://localhost:5173](http://localhost:5173) in your browser.
+Open <http://localhost:5173>. The clone is large because `node_modules` is committed.
 
-## Available Scripts
+## Pages
 
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm run preview` - Preview production build
-- `npm run lint` - Run ESLint
+| Page | Address |
+|---|---|
+| Dashboard | `/` |
+| Financial metrics and break-even calculator | `/metrics` |
+| Transactions | `/transactions` |
+| Marketing | `/marketing` |
+| Customers | `/customers` |
+| Competitors | `/competitors` |
+| Calendar | `/calendar` |
+| Settings | `/settings` |
 
-## Project Structure
+## Use your own data
 
-```
-biz-sense/
-├── src/
-│   ├── components/     # Reusable React components
-│   ├── contexts/      # React Context providers
-│   ├── hooks/         # Custom React hooks
-│   ├── layouts/       # Layout components
-│   ├── pages/         # Page components
-│   ├── services/      # API and business services
-│   ├── types/         # TypeScript type definitions
-│   ├── utils/         # Utility functions
-│   ├── App.tsx        # Main App component
-│   ├── main.tsx       # Application entry point
-│   └── index.css      # Global styles and Tailwind imports
-├── public/            # Static assets
-├── index.html         # HTML entry point
-└── package.json       # Project dependencies and scripts
-```
+The app reads everything through [`src/services/businessService.ts`](src/services/businessService.ts). Replace its sample data with calls to your own API and the pages follow.
 
-## Key Features
+## Project layout
 
-### Dashboard
-- Overview of key business metrics
-- Real-time performance indicators
-- Customizable widgets and charts
+| Path | What is in it |
+|---|---|
+| `src/pages/` | One folder per page |
+| `src/components/` | Widgets, tooltips, break-even calculator |
+| `src/contexts/`, `src/hooks/` | Shared state and loading |
+| `src/services/` | Sample data |
+| `src/utils/` | Formatting and transaction analytics |
 
-### Financial Metrics
-- Revenue and profit tracking
-- Cost structure analysis
-- Break-even calculator
-- Financial trend visualization
+Built with React 18, TypeScript, Vite, Tailwind CSS and Recharts.
 
-### Marketing Analytics
-- Campaign ROI tracking
-- Marketing channel performance
-- Customer acquisition metrics
-- Conversion analytics
+## Commands
 
-### Customer Management
-- Customer database
-- Interaction history
-- Customer segmentation
-- Satisfaction metrics
-
-### Competitor Analysis
-- Market share tracking
-- Competitive benchmarking
-- Industry trends
-- SWOT analysis tools
-
-## Contributing
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+| Command | Does |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm run build` | Type-check and build to `dist/` |
+| `npm run preview` | Serve the build |
+| `npm run lint` | Fails today: there is no ESLint configuration file |
 
 ## License
 
-MIT 
+No `LICENSE` file yet. The previous README said MIT.

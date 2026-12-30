@@ -8,6 +8,10 @@
 
 <p align="center"><sub>Sample data. Its dates move with the current month.</sub></p>
 
+## Quick start
+
+You need Node 18 or newer.
+
 ```bash
 git clone https://github.com/brendan-in-tech/biz_sense.git
 cd biz_sense
@@ -30,8 +34,9 @@ Open <http://localhost:5173>. The clone is large because `node_modules` is commi
 | Calendar | `/calendar` |
 | Settings | `/settings` |
 
-## Known problems
+## Known limits
 
+- **Nothing is saved or connected.** All numbers are built-in sample data.
 - **Open the dashboard first.** Only the dashboard loads the sample data, so other pages opened directly show zeros.
 
 ## Use your own data

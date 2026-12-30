@@ -1,3 +1,4 @@
+import { demoDate } from '../utils/demoDate';
 import {
   BusinessMetrics,
   MarketingMetrics,
@@ -22,7 +23,7 @@ interface Transaction {
 const mockTransactions: Transaction[] = [
   {
     id: '1',
-    date: '2025-03-15',
+    date: demoDate('2025-03-15'),
     description: 'Haircut and Color Service',
     amount: 150,
     type: 'income',
@@ -34,7 +35,7 @@ const mockTransactions: Transaction[] = [
   },
   {
     id: '2',
-    date: '2025-03-15',
+    date: demoDate('2025-03-15'),
     description: 'Hair Product Sale - Shampoo',
     amount: 45,
     type: 'income',
@@ -45,7 +46,7 @@ const mockTransactions: Transaction[] = [
   },
   {
     id: '3',
-    date: '2025-03-14',
+    date: demoDate('2025-03-14'),
     description: 'Hair Color Supplies Restock',
     amount: -300,
     type: 'expense',
@@ -54,7 +55,7 @@ const mockTransactions: Transaction[] = [
   },
   {
     id: '4',
-    date: '2025-03-14',
+    date: demoDate('2025-03-14'),
     description: 'Balayage Service',
     amount: 200,
     type: 'income',
@@ -66,7 +67,7 @@ const mockTransactions: Transaction[] = [
   },
   {
     id: '5',
-    date: '2025-03-13',
+    date: demoDate('2025-03-13'),
     description: 'Salon Chair Maintenance',
     amount: -150,
     type: 'expense',
@@ -75,7 +76,7 @@ const mockTransactions: Transaction[] = [
   },
   {
     id: '6',
-    date: '2025-03-13',
+    date: demoDate('2025-03-13'),
     description: 'Styling Tools Purchase',
     amount: -250,
     type: 'expense',
@@ -84,7 +85,7 @@ const mockTransactions: Transaction[] = [
   },
   {
     id: '7',
-    date: '2025-03-12',
+    date: demoDate('2025-03-12'),
     description: 'Men\'s Haircut',
     amount: 45,
     type: 'income',
@@ -96,7 +97,7 @@ const mockTransactions: Transaction[] = [
   },
   {
     id: '8',
-    date: '2025-03-12',
+    date: demoDate('2025-03-12'),
     description: 'Hair Products Inventory',
     amount: -500,
     type: 'expense',
@@ -105,7 +106,7 @@ const mockTransactions: Transaction[] = [
   },
   {
     id: '9',
-    date: '2025-03-16',
+    date: demoDate('2025-03-16'),
     description: 'Upcoming Full Service Appointment',
     amount: 180,
     type: 'income',
@@ -117,7 +118,7 @@ const mockTransactions: Transaction[] = [
   },
   {
     id: '10',
-    date: '2025-03-11',
+    date: demoDate('2025-03-11'),
     description: 'Marketing - Social Media Ads',
     amount: -100,
     type: 'expense',
@@ -126,7 +127,7 @@ const mockTransactions: Transaction[] = [
   },
   {
     id: '11',
-    date: '2025-03-17',
+    date: demoDate('2025-03-17'),
     description: 'Deep Conditioning Treatment',
     amount: 120,
     type: 'income',
@@ -138,7 +139,7 @@ const mockTransactions: Transaction[] = [
   },
   {
     id: '12',
-    date: '2025-03-19',
+    date: demoDate('2025-03-19'),
     description: 'Bridal Trial Appointment',
     amount: 150,
     type: 'income',
@@ -150,7 +151,7 @@ const mockTransactions: Transaction[] = [
   },
   {
     id: '13',
-    date: '2025-03-19',
+    date: demoDate('2025-03-19'),
     description: 'Color Correction Service',
     amount: 300,
     type: 'income',
@@ -162,7 +163,7 @@ const mockTransactions: Transaction[] = [
   },
   {
     id: '14',
-    date: '2025-03-15',
+    date: demoDate('2025-03-15'),
     description: 'Hair Products Sale - Styling Products',
     amount: 85,
     type: 'income',
@@ -173,7 +174,7 @@ const mockTransactions: Transaction[] = [
   },
   {
     id: '15',
-    date: '2025-03-16',
+    date: demoDate('2025-03-16'),
     description: 'Salon Insurance Monthly Payment',
     amount: -200,
     type: 'expense',
@@ -182,7 +183,7 @@ const mockTransactions: Transaction[] = [
   },
   {
     id: '16',
-    date: '2025-03-17',
+    date: demoDate('2025-03-17'),
     description: 'Staff Training Materials',
     amount: -150,
     type: 'expense',
@@ -191,7 +192,7 @@ const mockTransactions: Transaction[] = [
   },
   {
     id: '17',
-    date: '2025-03-18',
+    date: demoDate('2025-03-18'),
     description: 'Utilities Payment',
     amount: -300,
     type: 'expense',
@@ -200,7 +201,7 @@ const mockTransactions: Transaction[] = [
   },
   {
     id: '18',
-    date: '2025-03-18',
+    date: demoDate('2025-03-18'),
     description: 'Hair Products Sale - Treatment Kit',
     amount: 120,
     type: 'income',

@@ -1,7 +1,8 @@
+import { demoDate } from '../../utils/demoDate';
 import { useState } from 'react';
 import { DashboardLayout } from '../../layouts/DashboardLayout';
 import { EnhancedTooltip } from '../../components/EnhancedTooltip';
-import { format, startOfMonth, endOfMonth, eachDayOfInterval, isSameMonth, isToday } from 'date-fns';
+import { format, startOfMonth, endOfMonth, eachDayOfInterval, isSameMonth, isToday, getDay, addMonths } from 'date-fns';
 
 interface Event {
   id: string;
@@ -24,7 +25,7 @@ export function Calendar() {
     {
       id: '1',
       title: 'Haircut & Color - Sarah Johnson',
-      date: '2025-03-15',
+      date: demoDate('2025-03-15'),
       time: '10:00',
       type: 'appointment',
       description: 'Full color and cut service - Root touch-up with ash blonde, trim and style',
@@ -37,7 +38,7 @@ export function Calendar() {
     {
       id: '2',
       title: 'Lunch Break',
-      date: '2025-03-15',
+      date: demoDate('2025-03-15'),
       time: '12:30',
       type: 'break',
       description: 'Lunch break',
@@ -46,7 +47,7 @@ export function Calendar() {
     {
       id: '3',
       title: 'Balayage - Emily Davis',
-      date: '2025-03-15',
+      date: demoDate('2025-03-15'),
       time: '13:30',
       type: 'appointment',
       description: 'Balayage service - Caramel highlights with toner, trim and style',
@@ -59,7 +60,7 @@ export function Calendar() {
     {
       id: '4',
       title: 'New Color Technique Training',
-      date: '2025-03-20',
+      date: demoDate('2025-03-20'),
       time: '09:00',
       type: 'training',
       description: 'Learn new balayage and color melting techniques with product rep',
@@ -68,7 +69,7 @@ export function Calendar() {
     {
       id: '5',
       title: 'Men\'s Cut - Michael Brown',
-      date: '2025-03-16',
+      date: demoDate('2025-03-16'),
       time: '14:00',
       type: 'appointment',
       description: 'Men\'s haircut service - Fade with scissor work on top',
@@ -81,7 +82,7 @@ export function Calendar() {
     {
       id: '6',
       title: 'Equipment Maintenance',
-      date: '2025-03-17',
+      date: demoDate('2025-03-17'),
       time: '08:00',
       type: 'maintenance',
       description: 'Regular cleaning and maintenance of styling tools, scissors sharpening',
@@ -90,7 +91,7 @@ export function Calendar() {
     {
       id: '7',
       title: 'Full Service - Rachel Green',
-      date: '2025-03-16',
+      date: demoDate('2025-03-16'),
       time: '10:00',
       type: 'appointment',
       description: 'Cut, color, and style service - Full highlights, trim and blowout',
@@ -103,7 +104,7 @@ export function Calendar() {
     {
       id: '8',
       title: 'Deep Conditioning - Lisa Wong',
-      date: '2025-03-17',
+      date: demoDate('2025-03-17'),
       time: '11:00',
       type: 'appointment',
       description: 'Keratin treatment and deep conditioning service',
@@ -116,7 +117,7 @@ export function Calendar() {
     {
       id: '9',
       title: 'Staff Meeting',
-      date: '2025-03-18',
+      date: demoDate('2025-03-18'),
       time: '09:00',
       type: 'training',
       description: 'Weekly staff meeting - Review goals and upcoming promotions',
@@ -125,7 +126,7 @@ export function Calendar() {
     {
       id: '10',
       title: 'Bridal Trial - Jessica Smith',
-      date: '2025-03-19',
+      date: demoDate('2025-03-19'),
       time: '11:00',
       type: 'appointment',
       description: 'Bridal hair trial - Updo and style consultation',
@@ -138,7 +139,7 @@ export function Calendar() {
     {
       id: '11',
       title: 'Color Correction - Amy Chen',
-      date: '2025-03-19',
+      date: demoDate('2025-03-19'),
       time: '14:00',
       type: 'appointment',
       description: 'Color correction from box dye to desired blonde',
@@ -151,7 +152,7 @@ export function Calendar() {
     {
       id: '12',
       title: 'Afternoon Break',
-      date: '2025-03-19',
+      date: demoDate('2025-03-19'),
       time: '16:00',
       type: 'break',
       description: 'Short break between appointments',
@@ -160,7 +161,7 @@ export function Calendar() {
     {
       id: '13',
       title: 'Product Training',
-      date: '2025-03-21',
+      date: demoDate('2025-03-21'),
       time: '09:00',
       type: 'training',
       description: 'New product line training with vendor',
@@ -169,7 +170,7 @@ export function Calendar() {
     {
       id: '14',
       title: 'Inventory Count',
-      date: '2025-03-21',
+      date: demoDate('2025-03-21'),
       time: '14:00',
       type: 'maintenance',
       description: 'Monthly inventory count and restock planning',
@@ -178,7 +179,7 @@ export function Calendar() {
     {
       id: '15',
       title: 'Balayage - Jennifer Lee',
-      date: '2024-03-25',
+      date: demoDate('2024-03-25'),
       time: '13:00',
       type: 'appointment',
       description: 'Balayage service with toner and style',
@@ -191,7 +192,7 @@ export function Calendar() {
     {
       id: '16',
       title: 'Hair Extensions - Madison Taylor',
-      date: '2024-03-26',
+      date: demoDate('2024-03-26'),
       time: '10:00',
       type: 'appointment',
       description: 'Full head extensions installation and styling',
@@ -204,7 +205,7 @@ export function Calendar() {
     {
       id: '17',
       title: 'Root Touch-up - Olivia Wilson',
-      date: '2024-03-27',
+      date: demoDate('2024-03-27'),
       time: '14:00',
       type: 'appointment',
       description: 'Root color touch-up and blow dry',
@@ -217,7 +218,7 @@ export function Calendar() {
     {
       id: '18',
       title: 'Full Highlights - Emma Thompson',
-      date: '2024-04-02',
+      date: demoDate('2024-04-02'),
       time: '09:30',
       type: 'appointment',
       description: 'Full head highlights with toner and style',
@@ -230,7 +231,7 @@ export function Calendar() {
     {
       id: '19',
       title: 'Wedding Hair - Sophie Martinez',
-      date: '2024-04-03',
+      date: demoDate('2024-04-03'),
       time: '10:00',
       type: 'appointment',
       description: 'Bridal hair trial and consultation',
@@ -243,7 +244,7 @@ export function Calendar() {
     {
       id: '20',
       title: 'Color Correction - Isabella Kim',
-      date: '2024-04-04',
+      date: demoDate('2024-04-04'),
       time: '13:00',
       type: 'appointment',
       description: 'Color correction from dark to light blonde',
@@ -256,7 +257,7 @@ export function Calendar() {
     {
       id: '21',
       title: 'Keratin Treatment - Grace Liu',
-      date: '2024-04-09',
+      date: demoDate('2024-04-09'),
       time: '11:00',
       type: 'appointment',
       description: 'Keratin smoothing treatment and style',
@@ -269,7 +270,7 @@ export function Calendar() {
     {
       id: '22',
       title: 'Staff Meeting',
-      date: '2024-04-01',
+      date: demoDate('2024-04-01'),
       time: '09:00',
       type: 'training',
       description: 'Monthly staff meeting and goal setting',
@@ -278,7 +279,7 @@ export function Calendar() {
     {
       id: '23',
       title: 'Inventory Day',
-      date: '2024-04-10',
+      date: demoDate('2024-04-10'),
       time: '09:00',
       type: 'maintenance',
       description: 'Monthly inventory count and organization',
@@ -287,7 +288,7 @@ export function Calendar() {
     {
       id: '24',
       title: 'Product Training',
-      date: '2024-04-15',
+      date: demoDate('2024-04-15'),
       time: '09:00',
       type: 'training',
       description: 'New spring product line training',
@@ -296,7 +297,7 @@ export function Calendar() {
     {
       id: '25',
       title: 'Equipment Maintenance',
-      date: '2024-04-16',
+      date: demoDate('2024-04-16'),
       time: '08:00',
       type: 'maintenance',
       description: 'Monthly equipment maintenance and deep cleaning',
@@ -323,7 +324,7 @@ export function Calendar() {
             </h2>
             <div className="space-x-2">
               <button
-                onClick={() => setCurrentDate(new Date(currentDate.setMonth(currentDate.getMonth() - 1)))}
+                onClick={() => setCurrentDate(addMonths(currentDate, -1))}
                 className="px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50"
               >
                 Previous
@@ -335,7 +336,7 @@ export function Calendar() {
                 Today
               </button>
               <button
-                onClick={() => setCurrentDate(new Date(currentDate.setMonth(currentDate.getMonth() + 1)))}
+                onClick={() => setCurrentDate(addMonths(currentDate, 1))}
                 className="px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50"
               >
                 Next
@@ -357,6 +358,10 @@ export function Calendar() {
             ))}
           </div>
           <div className="grid grid-cols-7 gap-px bg-gray-200">
+            {/* Blank cells so the 1st sits under its weekday */}
+            {Array.from({ length: getDay(monthStart) }, (_, i) => (
+              <div key={`blank-${i}`} className="min-h-[120px] bg-gray-50" />
+            ))}
             {daysInMonth.map((date: Date, index: number) => {
               const dayEvents = getEventsForDate(date);
               return (
